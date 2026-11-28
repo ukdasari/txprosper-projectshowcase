@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Middle School Project Showcase</title>
+<meta name="description" content="Six middle school science and tech projects presented on Nov 28, 2026: water filters, solar panels, oceans, plate tectonics and a planner app.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: cheerful school showcase night, clear enough to project in a gym
+   IDEA: the tri-fold science-fair project board
+   PICTURE: the lineup of team boards; on stage, one big board carrying the timer
+   COLOUR and TYPE: cobalt band, white boards, six team colours; Baloo 2 + Nunito
+   LAYOUT: band with tabs, then the working view full width, stacking under 860px */
+:root{color-scheme:light dark;--bg:light-dark(#f3f5ff,#0e1330);--card:light-dark(#fff,#1a2150);--ink:light-dark(#121833,#eef1ff);--mut:light-dark(#596184,#a9b1d9);--line:light-dark(#dce1f4,#2e3870);--co:#2340d8;--co2:light-dark(#1a32b0,#8ea0ff);--sun:#ffd23f;--hot:#e8401f;--warn:light-dark(#b36b00,#ffb84d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Baloo 2",Nunito,sans-serif;line-height:1.05;margin:0;text-wrap:balance;font-weight:800}
+h2{font-size:clamp(26px,3vw,34px)}
+button,input,select,textarea{font:inherit;font-size:16px;color:inherit}
+button{cursor:pointer;min-height:44px;border-radius:12px;border:2px solid var(--line);background:var(--card);padding:0 16px;font-weight:800}
+button:hover:not(:disabled){border-color:var(--co2)}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+button:disabled{opacity:.45;cursor:not-allowed}
+.pri{background:var(--co);border-color:var(--co);color:#fff}.hot{background:var(--hot);border-color:var(--hot);color:#fff}
+input,select,textarea{width:100%;min-height:44px;border:2px solid var(--line);border-radius:10px;background:var(--bg);padding:8px 12px}
+.mut{color:var(--mut)}.small{font-size:14px}p{margin:0}
+header{background:var(--co);color:#fff;padding:22px max(5vw,16px) 0}
+.top{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:flex-end;justify-content:space-between;max-width:1240px;margin:0 auto}
+header h1{font-size:clamp(30px,4.4vw,48px)}
+.meta{color:#d7ddff;margin-top:6px;font-weight:600}
+header .ghost{background:transparent;border-color:#ffffff70;color:#fff}
+nav{display:flex;gap:4px;overflow-x:auto;max-width:1240px;margin:18px auto 0}
+nav a{flex:none;color:#fff;text-decoration:none;font-weight:800;padding:11px 20px;border-radius:14px 14px 0 0}
+nav a[aria-current]{background:var(--bg);color:var(--ink)}
+main{max-width:1240px;margin:0 auto;padding:clamp(22px,3vw,40px) max(5vw,16px) 64px}
+#note:not(:empty){background:var(--sun);color:#221a00;padding:10px 14px;border-radius:12px;margin-bottom:18px;font-weight:600}
+.lh{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:baseline;justify-content:space-between;margin-bottom:22px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:30px 24px}
+.board{display:grid;grid-template-columns:18px minmax(0,1fr) 18px;filter:drop-shadow(0 10px 16px light-dark(#2340d826,#0009))}
+.wing{background:color-mix(in srgb,var(--c) 32%,var(--card));border-radius:10px 0 0 10px;transform:perspective(220px) rotateY(26deg);transform-origin:right}
+.wing.r{border-radius:0 10px 10px 0;transform:perspective(220px) rotateY(-26deg);transform-origin:left}
+.panel{background:var(--card);border-radius:4px;display:flex;flex-direction:column;overflow:hidden}
+.strip{background:var(--c);color:#fff;padding:12px 16px;display:flex;gap:12px;align-items:center}
+.num{flex:none;width:40px;height:40px;border-radius:50%;background:#fff;color:var(--c);display:grid;place-items:center;font:800 22px/1 "Baloo 2",sans-serif}
+.strip h3{font-size:24px}
+.body{padding:14px 16px 16px;display:flex;flex-direction:column;gap:10px;flex:1}
+.proj{font-weight:800;font-size:17px}.desc{color:var(--mut)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{background:color-mix(in srgb,var(--c) 15%,var(--card));border-radius:99px;padding:2px 10px;font-size:14px;font-weight:600}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-top:auto}
+.pill{font-size:13px;font-weight:800;padding:4px 10px;border-radius:99px;border:2px solid var(--line);white-space:nowrap}
+.pill.now{background:var(--hot);border-color:var(--hot);color:#fff}.pill.done{background:var(--line)}.pill.next{border-color:var(--co2);color:var(--co2)}
+.slot{font-weight:800;white-space:nowrap}
+.phw{position:relative;display:block;overflow:hidden;aspect-ratio:1;background-size:cover;background-position:center;isolation:isolate}.phw::before{content:'';position:absolute;inset:-24px;background:inherit;filter:blur(18px) brightness(.85);z-index:-1}
+.phw img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}.big .phw{aspect-ratio:4/3}
+.hero{margin:0 0 28px;display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:24px;align-items:end}
+.hero img,.gal img{width:100%;display:block;border-radius:16px;object-fit:cover;background:var(--line)}.hero img{aspect-ratio:4/3;box-shadow:0 14px 30px light-dark(#2340d830,#0009)}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:20px}.gal figure{margin:0}.gal .phw{border-radius:16px;aspect-ratio:1}.gal .phw img{border-radius:0;object-fit:contain;height:100%;background:none}.gal figcaption,.hero figcaption{font-size:14px;color:var(--mut);margin-top:6px}.hero h2{color:var(--ink)}
+.gal button{all:unset;cursor:zoom-in;display:block;width:100%;border-radius:16px}.gal button:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+#lb{border:0;padding:0;background:transparent;max-width:96vw;max-height:94vh}#lb img{max-width:96vw;max-height:86vh;display:block;border-radius:12px}#lb p{color:#fff;text-align:center;margin-top:8px;font-weight:700}#lb::backdrop{background:#000d}
+.stage{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:28px;align-items:start}
+.big .strip{padding:18px 22px}.big .strip h3{font-size:clamp(32px,4.4vw,52px)}.big .num{width:54px;height:54px;font-size:30px}
+.big .body{padding:20px 22px 24px;gap:14px}.big .proj{font-size:clamp(19px,2vw,24px)}
+.clock{font:800 clamp(84px,14vw,180px)/1 "Baloo 2",sans-serif;font-variant-numeric:tabular-nums;text-align:center;margin-top:6px}
+.clock.warn{color:var(--warn)}.clock.over{color:var(--hot);animation:pulse 1s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.45}}
+.bar,.meter{height:16px;border-radius:99px;background:var(--line);overflow:hidden}
+.bar i,.meter i{display:block;height:100%;background:var(--c);border-radius:99px;transition:width .25s linear}
+.tmsg{text-align:center;font-weight:800;min-height:1.55em}
+.phase,.ctl{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+[aria-pressed=true]{background:var(--c,var(--co));border-color:var(--c,var(--co));color:#fff}
+.side{background:var(--card);border-radius:18px;padding:20px;border:2px solid var(--line)}
+.q{list-style:none;padding:0;margin:12px 0 0}.q li{display:flex;gap:12px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.dot{flex:none;width:14px;height:14px;border-radius:50%;background:var(--c)}
+.q .slot{margin-left:auto;color:var(--mut)}
+.judge{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:28px;align-items:start}
+.lab{display:block;font-weight:800;margin-bottom:6px}
+.pick{display:flex;flex-direction:column;gap:8px}
+.pick button{display:flex;gap:10px;align-items:center;text-align:left;font-weight:700}
+.pick button[aria-pressed=true] .dot{background:#fff}
+.pn{flex:1}.ok{font-size:13px;font-weight:800;color:var(--co2)}.pick [aria-pressed=true] .ok{color:#fff}
+.crit{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.cn{font-weight:800}.dots{display:flex;gap:6px}.dots button{width:48px;padding:0}
+.tot{font-size:18px}.tot b{font:800 28px "Baloo 2",sans-serif}
+.res{list-style:none;padding:0;margin:0 0 28px}
+.res li{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:16px;align-items:center;padding:16px 0;border-bottom:1px solid var(--line)}
+.rk{width:52px;height:52px;border-radius:50%;background:var(--c);color:#fff;display:grid;place-items:center;font:800 26px/1 "Baloo 2",sans-serif}
+.rn{margin-bottom:8px}.sc{text-align:right;font:800 26px/1.1 "Baloo 2",sans-serif;white-space:nowrap}.sc small{display:block;font:600 13px Nunito,sans-serif;color:var(--mut)}
+table{border-collapse:collapse;width:100%;background:var(--card);border-radius:12px}
+th,td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}th:first-child,td:first-child{text-align:left}
+.scroll{overflow-x:auto}
+details{margin-top:24px}summary{cursor:pointer;font-weight:800;min-height:44px;display:flex;align-items:center}
+.cm{padding:8px 0;border-top:1px solid var(--line)}
+.curtain{text-align:center;padding:clamp(40px,8vw,90px) 20px;background:var(--card);border-radius:22px;border:2px dashed var(--line);display:grid;gap:14px;justify-items:center}
+dialog{border:0;border-radius:20px;padding:0;width:min(760px,94vw);background:var(--bg);color:var(--ink)}
+dialog::backdrop{background:#0b1030b0}
+#edf{padding:24px;display:grid;gap:14px}
+.f2{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+#edf label{display:grid;gap:4px;font-weight:700;font-size:15px}
+fieldset{border:2px solid var(--line);border-left:8px solid var(--c);border-radius:14px;padding:12px 14px;display:grid;gap:10px;background:var(--card)}
+legend{font-weight:800;padding:0 6px}
+.inl{display:flex!important;align-items:center;gap:8px}.inl select{width:auto}
+.btns{display:flex;flex-wrap:wrap;gap:8px}
+.foot{position:sticky;bottom:0;background:var(--bg);padding-top:12px;border-top:2px solid var(--line)}
+.pill{display:none}footer{text-align:center;padding:24px 16px 40px;color:var(--mut);font-size:14px}footer a{color:var(--co2);font-weight:700}
+@media(max-width:860px){.stage,.judge,.hero{grid-template-columns:1fr}}
+@media(max-width:520px){.crit{grid-template-columns:1fr}.dots button{flex:1;width:auto}.res li{grid-template-columns:44px minmax(0,1fr)}.rk{width:42px;height:42px;font-size:21px}.sc{grid-column:2;text-align:left}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<header><div class="top"><div><h1 id="evname">Project Showcase</h1><p class="meta" id="evmeta"></p></div>
+</div>
+<nav aria-label="Sections"><a href="#lineup">Projects</a><a href="#photos">Photos</a></nav></header>
+<main><div id="note" role="status"></div><div id="view"><p class="mut">Loading the showcase…</p></div></main>
+<footer><p>Website designed by <a href="https://www.craftbuildstudio.com/">CraftbuildStudio.com</a></p></footer>
+<dialog id="lb" aria-label="Photo"><img id="lbi" alt=""><p id="lbc"></p></dialog>
+<dialog id="ed"><form id="edf">
+<h2>Edit showcase</h2>
+<label>Event name<input id="ef-name" maxlength="80" required></label>
+<div class="f2"><label>Date<input id="ef-date" maxlength="40" placeholder="Friday, Dec 12"></label><label>Place<input id="ef-venue" maxlength="60" placeholder="School gym"></label></div>
+<div class="f2"><label>First presentation starts<input id="ef-start" type="time"></label><label>Talk minutes<input id="ef-mins" type="number" min="1" max="30"></label><label>Q&amp;A minutes<input id="ef-qa" type="number" min="0" max="15"></label></div>
+<label>Judging criteria (one per line, scored 1–5)<textarea id="ef-crit" rows="5"></textarea></label>
+<h3>Teams</h3><div id="edteams" style="display:grid;gap:12px"></div>
+<div class="btns"><button type="button" id="addT">Add team</button><button type="button" id="resetP">Reset presentation progress</button></div>
+<div class="row foot"><span class="mut small">Changes are saved for everyone using this page.</span><span class="btns"><button type="button" id="edCancel">Cancel</button><button class="pri" type="submit">Save changes</button></span></div>
+</form></dialog>
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const clean=o=>JSON.parse(JSON.stringify(o));
+const HUES=['#e8401f','#c77800','#008c8c','#6a3cf0','#d6337f','#1b7fe0'],HN=['Tomato','Gold','Teal','Violet','Pink','Sky'];
+const DEF={name:'Middle School Project Showcase',date:'',venue:'',start:'',mins:5,qa:2,criteria:['Creativity','Research','Presentation','Teamwork','Answering questions'],current:null,done:[],tEnd:null,tLeft:null,tPhase:'talk',reveal:false,sample:false};
+const SAMPLE=[["Water Filtration System", "Bottle filter that turns muddy water clear", "", "A layered filter built from a plastic bottle with gravel and sand, tested live on muddy water.", "filter-team"], ["How Solar Panels Work", "Sunlight into electricity", "", "How silicon cells free electrons, how a home uses solar power, and solar vs. regular electricity, with a working mini panel model.", "solar"], ["DIY Water Filter", "Homemade filters vs. real-life filters", "Sahasra Rudraraju", "Two bottle filters layered with pebbles, sand, activated charcoal and cotton, compared with reverse-osmosis and whole-house filters.", "diy-filter"], ["Our Oceans", "How do carbon dioxide levels affect the ocean?", "Parnika Bikkina", "A pH test with indicator paper shows how extra CO2 makes water more acidic, and what that means for sea life.", "oceans"], ["Plate Tectonics", "Divergent, convergent and transform boundaries", "", "Hand-drawn diagrams of each plate boundary with real-world examples, plus a towel demo of plates colliding.", "tectonics"], ["Daily Planner App", "A web app for planning the day", "", "A student-built planner that shows today’s top 3 tasks and an afternoon schedule.", "planner"]].map((a,i)=>({id:'t'+(i+1),order:i,hue:i,name:a[0],project:a[1],members:a[2],desc:a[3],photo:a[4]}));
+let S={ev:{...DEF},teams:[],scores:[]},db=null,local=false,canWrite=true,uid='',loaded=false,pend=false,lt=0,q=Promise.resolve();
+let J={team:null,s:{},note:''},judgeName='',ED=[],resetP=false;
+try{judgeName=localStorage.getItem('sp-judge')||''}catch(e){}
+const view=()=>{const h=location.hash.slice(1);return['lineup','photos'].includes(h)?h:'lineup'};
+const sorted=()=>[...S.teams].sort((a,b)=>(+a.order||0)-(+b.order||0));
+const tc=t=>HUES[(Math.abs(parseInt(t&&t.hue))||0)%6];
+const D=()=>Array.isArray(S.ev.done)?S.ev.done:[];
+const CR=()=>Array.isArray(S.ev.criteria)&&S.ev.criteria.length?S.ev.criteria.map(String):DEF.criteria;
+const note=m=>{$('#note').textContent=m};
+const mmss=s=>{s=Math.max(0,Math.ceil(s));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
+const members=t=>String(t.members||'').split(',').map(s=>s.trim()).filter(Boolean);
+const PHOTOS=['filter-team','filter-team-2','solar','diy-filter','oceans','tectonics','planner','group','trophies','snacks-1','snacks-2'];
+const pic=t=>{const v=String(t&&t.photo||'');return PHOTOS.includes(v)?'photos/'+v+'.jpg':''};
+const GAL=[['trophies','Every presenter went home with a star trophy'],['filter-team','Water Filtration System'],['solar','How Solar Panels Work'],['diy-filter','DIY Water Filter'],['oceans','Our Oceans'],['tectonics','Plate Tectonics'],['planner','Daily planner web app'],['filter-team-2','Testing the filter with muddy water'],['snacks-1','Snack break between presentations'],['snacks-2','Samosas all round']];
+const onStage=()=>S.teams.find(t=>t.id===S.ev.current)||null;
+const upcoming=()=>sorted().filter(t=>t.id!==S.ev.current&&!D().includes(t.id));
+function slotTime(i){const e=S.ev,m=/^(\d{1,2}):(\d{2})/.exec(e.start||'');if(!m)return'';const d=new Date();d.setHours(+m[1],+m[2]+i*((+e.mins||0)+(+e.qa||0)+1),0,0);return d.toLocaleTimeString([],{hour:'numeric',minute:'2-digit'})}
+function status(t){if(S.ev.current===t.id)return['now','Presenting now'];if(D().includes(t.id))return['done','Done'];const n=upcoming()[0];return n&&n.id===t.id?['next','Up next']:['','Waiting']}
+
+function wEv(p){S.ev={...S.ev,...p};render();if(local)return;const body=clean(S.ev);q=q.then(()=>db.doc('event/main').set(body)).catch(fail)}
+function fail(e){if(e&&e.code==='invalid_argument'){canWrite=false;note('You can view this portal but not change it. Ask the organizer for Contributor access.');render()}else note('Couldn’t save just now ('+(e&&e.code||'error')+'). Please try again.')}
+function maybeRender(){const a=document.activeElement;if(a&&a.closest&&a.closest('#view')&&/INPUT|TEXTAREA/.test(a.tagName)){pend=true;return}render()}
+
+function render(){
+  const e=S.ev,v=view();
+  $('#evname').textContent=e.name||'Project Showcase';
+  $('#evmeta').textContent=[e.date,e.venue,S.teams.length?S.teams.length+' teams':''].filter(Boolean).join(' · ');
+  
+  document.querySelectorAll('nav a').forEach(a=>a.hash==='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+  if(!loaded)return;
+  $('#view').innerHTML=({lineup:vLineup,photos:vPhotos,stage:vStage,judge:vJudge,results:vResults})[v]();
+  tick();
+}
+const empty=()=>`<div class="curtain"><h2>No teams yet</h2><p class="mut">Add the teams, their project titles and members to build the lineup.</p>${canWrite?'<button class="pri" data-act="edit">Add teams</button>':''}</div>`;
+const sampleNote=()=>S.ev.sample||local?'<p class="mut small" style="margin-top:22px">Sample teams shown — use “Edit showcase” to enter your six teams.</p>':'';
+
+function card(t,i,big){const[k,lab]=status(t),sl=slotTime(i);
+  return `<article class="board${big?' big':''}" style="--c:${tc(t)}"><div class="wing"></div><div class="panel"><div class="strip"><span class="num">${i+1}</span><h3>${esc(t.name)}</h3></div>${pic(t)?`<span class="phw" style="background-image:url(${pic(t)})"><img src="${pic(t)}" alt="${esc(t.name)} team and project" loading="lazy"></span>`:''}<div class="body"><div class="proj">${esc(t.project)}</div>${t.desc?`<p class="desc">${esc(t.desc)}</p>`:''}<div class="chips">${members(t).map(m=>`<span class="chip">${esc(m)}</span>`).join('')}</div>${big?timer():`<div class="row"><span class="pill ${k}">${lab}</span>${sl?`<span class="slot">${esc(sl)}</span>`:''}${canWrite?`<button data-act="stage" data-id="${esc(t.id)}">${k==='now'?'Open stage':'Send to stage'}</button>`:''}</div>`}</div></div><div class="wing r"></div></article>`}
+function vPhotos(){const e=S.ev;
+  return `<figure class="hero"><img src="photos/group.jpg" alt="All the presenters together"><figcaption><h2>${esc(e.name||'Project Showcase')}</h2><p style="margin-top:10px;font-size:17px;color:var(--ink)">${S.teams.length} projects, ${esc(e.date||'one afternoon')}, and a room full of young scientists and builders.</p><p style="margin-top:8px">Tap any photo to see it bigger.</p></figcaption></figure>
+  <div class="gal">${GAL.map(([f,c])=>`<figure><button data-act="zoom" data-f="${f}" data-c="${esc(c)}" aria-label="Enlarge: ${esc(c)}"><span class="phw" style="background-image:url(photos/${f}.jpg)"><img src="photos/${f}.jpg" alt="${esc(c)}" loading="lazy"></span></button><figcaption>${esc(c)}</figcaption></figure>`).join('')}</div>`}
+function vLineup(){const L=sorted();if(!L.length)return empty();const e=S.ev;
+  return `<div class="lh"><h2>The projects</h2><p class="mut">${L.length} projects · ${esc(e.date)}</p></div><div class="grid">${L.map((t,i)=>card(t,i)).join('')}</div>${sampleNote()}`}
+
+function timer(){const p=S.ev.tPhase==='qa'?'qa':'talk',dis=canWrite?'':'disabled';
+  return `<div class="phase" role="group" aria-label="Timer phase"><button data-act="phase" data-p="talk" aria-pressed="${p==='talk'}" ${dis}>Talk · ${esc(S.ev.mins)} min</button><button data-act="phase" data-p="qa" aria-pressed="${p==='qa'}" ${dis}>Q&amp;A · ${esc(S.ev.qa)} min</button></div>
+  <div id="clock" class="clock" aria-live="off">0:00</div><div class="bar"><i id="bar"></i></div><p id="tmsg" class="tmsg" role="status"></p>
+  ${canWrite?`<div class="ctl"><button class="pri" data-act="go" id="goBtn">Start</button><button data-act="reset">Reset</button><button class="hot" data-act="next">Finish &amp; next team</button><button data-act="fs">Full screen</button></div><p class="mut small" style="text-align:center">Space bar starts and pauses</p>`:''}`}
+function vStage(){const L=sorted();if(!L.length)return empty();const t=onStage(),up=upcoming();
+  const main=t?card(t,L.indexOf(t),true):`<div class="curtain"><h2>Nobody on stage yet</h2><p class="mut">${up.length?'Send the first team up when the room is ready.':'All teams have presented. Nice work!'}</p>${canWrite&&up[0]?`<button class="pri" data-act="stage" data-id="${esc(up[0].id)}">Start with ${esc(up[0].name)}</button>`:''}</div>`;
+  return `<div class="stage">${main}<aside class="side"><h2>Up next</h2>${up.length?`<ol class="q">${up.map(x=>{const i=L.indexOf(x);return `<li style="--c:${tc(x)}"><span class="dot"></span><span><b>${esc(x.name)}</b><br><span class="mut small">${esc(x.project)}</span></span><span class="slot">${esc(slotTime(i))}</span></li>`}).join('')}</ol>`:'<p class="mut" style="margin-top:10px">No more teams waiting.</p>'}<p class="mut small" style="margin-top:14px">${D().length} of ${L.length} presented</p></aside></div>`}
+function left(){const e=S.ev,tot=((e.tPhase==='qa'?+e.qa:+e.mins)||0)*60;if(e.tEnd)return{l:(+e.tEnd-Date.now())/1000,tot,run:true};return{l:e.tLeft==null?tot:+e.tLeft,tot,run:false}}
+function tick(){const c=$('#clock');if(!c)return;const{l,tot,run}=left();
+  c.textContent=mmss(l);c.className='clock'+(l<=0?' over':l<=60&&run?' warn':'');
+  $('#bar').style.width=(tot?Math.min(100,100*(tot-Math.max(0,l))/tot):0)+'%';
+  const g=$('#goBtn');if(g)g.textContent=run&&l>0?'Pause':l>0&&l<tot?'Resume':l<=0?'Restart':'Start';
+  $('#tmsg').textContent=l<=0?(S.ev.tPhase==='qa'?'Q&A time is up':'Time’s up — switch to Q&A'):run?(l<=60?'One minute left':''):(l<tot?'Paused':'Ready')}
+setInterval(tick,250);
+
+function loadJ(id){const x=S.scores.find(s=>s.uid===uid&&s.team===id);J={team:id,s:x&&x.s?{...x.s}:{},note:x?String(x.note||''):''}}
+function vJudge(){const L=sorted();if(!L.length)return empty();
+  if(!J.team||!S.teams.find(t=>t.id===J.team))loadJ((onStage()||L[0]).id);
+  const t=S.teams.find(x=>x.id===J.team),cr=CR(),mine=new Set(S.scores.filter(s=>s.uid===uid).map(s=>s.team));
+  const tot=cr.reduce((a,k)=>a+(+J.s[k]||0),0),complete=cr.every(k=>J.s[k]);
+  return `<div class="judge"><aside class="side"><label class="lab" for="jn">Your name (judge)</label><input id="jn" value="${esc(judgeName)}" placeholder="e.g. Ms. Rao" maxlength="60" autocomplete="name">
+  <p class="lab" style="margin-top:18px">Pick a team</p><div class="pick">${L.map((x,i)=>`<button data-act="pick" data-id="${esc(x.id)}" style="--c:${tc(x)}" aria-pressed="${x.id===J.team}"><span class="dot"></span><span class="pn">${i+1}. ${esc(x.name)}</span>${mine.has(x.id)?'<span class="ok">Scored</span>':''}</button>`).join('')}</div>
+  <p class="mut small" style="margin-top:10px">You’ve scored ${mine.size} of ${L.length} teams</p></aside>
+  <section class="side" style="--c:${tc(t)}"><h2>${esc(t.name)}</h2><p class="proj" style="margin-top:6px">${esc(t.project)}</p><p class="mut small" style="margin-top:6px">1 = getting started · 3 = solid · 5 = outstanding</p>
+  ${cr.map(k=>`<div class="crit"><span class="cn">${esc(k)}</span><div class="dots" role="group" aria-label="${esc(k)}">${[1,2,3,4,5].map(v=>`<button data-act="score" data-k="${esc(k)}" data-v="${v}" aria-pressed="${+J.s[k]===v}">${v}</button>`).join('')}</div></div>`).join('')}
+  <label class="lab" for="jnote" style="margin-top:18px">Comment for the team (optional)</label><textarea id="jnote" rows="3" maxlength="500" placeholder="One thing they did well, one thing to try next time">${esc(J.note)}</textarea>
+  <div class="row" style="margin-top:16px"><span class="tot">Total <b>${tot}</b> / ${cr.length*5}</span><button class="pri" data-act="save" ${complete&&canWrite?'':'disabled'}>${mine.has(t.id)?'Update score':'Save score'}</button></div>
+  <p id="jmsg" class="mut small" style="margin-top:8px">${complete?'':'Score every criterion to save.'}</p></section></div>`}
+async function saveScore(){
+  if(!judgeName.trim()){$('#jmsg').textContent='Add your name first.';$('#jn').focus();return}
+  const sc={uid,judge:judgeName.trim().slice(0,60),team:J.team,s:{...J.s},note:J.note.slice(0,500),at:Date.now()};
+  const done=()=>{const nx=sorted().find(t=>t.id!==sc.team&&!S.scores.some(s=>s.uid===uid&&s.team===t.id));render();const m=$('#jmsg');if(m)m.textContent='Saved.'+(nx?' Next unscored team: '+nx.name+'.':' You’ve scored every team — thank you!')};
+  if(local){S.scores=S.scores.filter(s=>!(s.uid===uid&&s.team===sc.team)).concat(sc);done();return}
+  try{await db.collection('scores').doc((uid+'-'+sc.team).replace(/[^A-Za-z0-9_\-.~:@+]/g,'_')).set(sc);done()}catch(e){fail(e)}}
+
+function vResults(){const L=sorted();if(!L.length)return empty();const cr=CR(),max=cr.length*5,e=S.ev;
+  if(!e.reveal)return `<div class="curtain"><h2>Results are hidden</h2><p class="mut">${S.scores.length} score sheet${S.scores.length===1?'':'s'} received so far. Reveal when judging is finished.</p>${canWrite?'<button class="pri" data-act="reveal">Reveal results</button>':''}</div>`;
+  const R=L.map(t=>{const ss=S.scores.filter(s=>s.team===t.id),per=cr.map(k=>ss.length?ss.reduce((a,s)=>a+(+(s.s&&s.s[k])||0),0)/ss.length:0);return{t,n:ss.length,per,total:per.reduce((a,b)=>a+b,0),notes:ss.filter(s=>s.note)}}).sort((a,b)=>b.total-a.total);
+  let r=0,prev=null;R.forEach((x,i)=>{if(x.total!==prev){r=i+1;prev=x.total}x.r=r});
+  const judges=new Set(S.scores.map(s=>s.uid)).size;
+  return `<div class="lh"><h2>Results</h2><span class="btns"><span class="mut" style="align-self:center">Average of ${judges} judge${judges===1?'':'s'} · out of ${max}</span>${canWrite?'<button data-act="reveal">Hide results</button>':''}</span></div>
+  <ol class="res">${R.map(x=>`<li style="--c:${tc(x.t)}"><span class="rk">${x.n?x.r:'–'}</span><div><div class="rn"><b>${esc(x.t.name)}</b> <span class="mut">· ${esc(x.t.project)}</span></div><div class="meter"><i style="width:${max?(100*x.total/max).toFixed(1):0}%"></i></div></div><span class="sc">${x.n?x.total.toFixed(1):'—'}<small>${x.n?x.n+' judge'+(x.n===1?'':'s'):'No scores yet'}</small></span></li>`).join('')}</ol>
+  <h3 style="font-size:22px;margin-bottom:10px">By criterion</h3><div class="scroll"><table><thead><tr><th>Team</th>${cr.map(k=>`<th>${esc(k)}</th>`).join('')}<th>Total</th></tr></thead><tbody>${R.map(x=>`<tr><td><b>${esc(x.t.name)}</b></td>${x.per.map(v=>`<td>${x.n?v.toFixed(1):'—'}</td>`).join('')}<td><b>${x.n?x.total.toFixed(1):'—'}</b></td></tr>`).join('')}</tbody></table></div>
+  <details><summary>Judge comments (${R.reduce((a,x)=>a+x.notes.length,0)})</summary>${R.map(x=>x.notes.map(s=>`<p class="cm"><b>${esc(x.t.name)}:</b> ${esc(s.note)} <span class="mut small">— ${esc(s.judge)}</span></p>`).join('')).join('')||'<p class="mut">No comments yet.</p>'}</details>`}
+
+function openEd(){const e=S.ev;$('#ef-name').value=e.name||'';$('#ef-date').value=e.date||'';$('#ef-venue').value=e.venue||'';$('#ef-start').value=e.start||'';$('#ef-mins').value=e.mins;$('#ef-qa').value=e.qa;$('#ef-crit').value=CR().join('\n');
+  ED=sorted().map(t=>({id:t.id,name:String(t.name||''),project:String(t.project||''),members:String(t.members||''),desc:String(t.desc||''),photo:PHOTOS.includes(t.photo)?t.photo:'',hue:Math.abs(parseInt(t.hue))%6||0}));
+  if(!ED.length)for(let i=0;i<6;i++)ED.push(newT(i));
+  resetP=false;$('#resetP').textContent='Reset presentation progress';edRows();try{$('#ed').showModal()}catch(x){$('#ed').setAttribute('open','')}}
+const newT=i=>({id:'t'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),name:'',project:'',members:'',desc:'',photo:'',hue:i%6});
+function edRows(){$('#edteams').innerHTML=ED.map((t,i)=>`<fieldset data-i="${i}" style="--c:${HUES[t.hue]}"><legend>Team ${i+1}</legend><div class="f2"><label>Team name<input data-f="name" value="${esc(t.name)}" maxlength="40"></label><label>Project title<input data-f="project" value="${esc(t.project)}" maxlength="80"></label></div><label>Members (comma-separated)<input data-f="members" value="${esc(t.members)}" maxlength="200"></label><label>Short description<textarea data-f="desc" rows="2" maxlength="300">${esc(t.desc)}</textarea></label><div class="row"><span class="btns"><label class="inl">Colour <select data-f="hue">${HN.map((n,h)=>`<option value="${h}"${h===t.hue?' selected':''}>${n}</option>`).join('')}</select></label><label class="inl">Photo <select data-f="photo"><option value="">None</option>${PHOTOS.map(f=>`<option value="${f}"${f===t.photo?' selected':''}>${f}</option>`).join('')}</select></label></span><span class="btns"><button type="button" data-ed="up"${i?'':' disabled'}>Move up</button><button type="button" data-ed="down"${i<ED.length-1?'':' disabled'}>Move down</button><button type="button" data-ed="rm">Remove</button></span></div></fieldset>`).join('')}
+$('#edteams').addEventListener('input',ev=>{const f=ev.target.dataset.f,fs=ev.target.closest('fieldset');if(!f||!fs)return;const t=ED[+fs.dataset.i];t[f]=f==='hue'?+ev.target.value:ev.target.value;if(f==='hue')fs.style.setProperty('--c',HUES[t.hue])});
+$('#edteams').addEventListener('click',ev=>{const b=ev.target.closest('[data-ed]');if(!b)return;const i=+b.closest('fieldset').dataset.i,a=b.dataset.ed;
+  if(a==='rm')ED.splice(i,1);else{const j=a==='up'?i-1:i+1;[ED[i],ED[j]]=[ED[j],ED[i]]}edRows()});
+$('#addT').onclick=()=>{ED.push(newT(ED.length));edRows();const f=document.querySelectorAll('#edteams fieldset');f[f.length-1].querySelector('input').focus()};
+$('#resetP').onclick=()=>{resetP=!resetP;$('#resetP').textContent=resetP?'Progress will reset on save (undo)':'Reset presentation progress'};
+$('#edCancel').onclick=()=>$('#ed').close();
+$('#edf').addEventListener('submit',async ev=>{ev.preventDefault();
+  const num=(id,lo,hi,d)=>{const n=parseInt($(id).value);return isNaN(n)?d:Math.min(hi,Math.max(lo,n))};
+  const crit=$('#ef-crit').value.split('\n').map(s=>s.trim().slice(0,40)).filter(Boolean).slice(0,8);
+  const p={name:$('#ef-name').value.trim().slice(0,80)||DEF.name,date:$('#ef-date').value.trim(),venue:$('#ef-venue').value.trim(),start:$('#ef-start').value,mins:num('#ef-mins',1,30,5),qa:num('#ef-qa',0,15,2),criteria:crit.length?crit:DEF.criteria,sample:false};
+  if(resetP)Object.assign(p,{done:[],current:null,tEnd:null,tLeft:null,tPhase:'talk'});
+  const list=ED.filter(t=>t.name.trim()).map((t,i)=>({...t,name:t.name.trim(),order:i})),ids=new Set(list.map(t=>t.id)),gone=S.teams.filter(t=>!ids.has(t.id));
+  $('#ed').close();
+  if(local){S.teams=list;wEv(p);return}
+  wEv(p);
+  try{for(const t of list){const{id,...b}=t;await db.collection('teams').doc(id).set(clean(b))}for(const t of gone)await db.collection('teams').doc(t.id).delete()}catch(e){fail(e)}});
+
+document.addEventListener('click',ev=>{const b=ev.target.closest('[data-act]');if(!b||b.disabled)return;const a=b.dataset.act,e=S.ev;
+  if(a==='edit')openEd();
+  else if(a==='stage'){wEv({current:b.dataset.id,done:D().filter(x=>x!==b.dataset.id),tEnd:null,tLeft:null,tPhase:'talk'});location.hash='stage'}
+  else if(a==='go'){const{l,tot,run}=left();wEv(run&&l>0?{tEnd:null,tLeft:l}:{tEnd:Date.now()+(l>0?l:tot)*1000,tLeft:null})}
+  else if(a==='reset')wEv({tEnd:null,tLeft:null});
+  else if(a==='phase')wEv({tPhase:b.dataset.p,tEnd:null,tLeft:null});
+  else if(a==='next'){const d=[...new Set([...D(),e.current].filter(Boolean))],nx=sorted().find(t=>!d.includes(t.id));wEv({done:d,current:nx?nx.id:null,tEnd:null,tLeft:null,tPhase:'talk'})}
+  else if(a==='fs'){try{const r=document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();if(r&&r.catch)r.catch(()=>{})}catch(x){}}
+  else if(a==='pick'){loadJ(b.dataset.id);render()}
+  else if(a==='score'){J.s[b.dataset.k]=+b.dataset.v;render()}
+  else if(a==='save')saveScore();
+  else if(a==='zoom'){$('#lbi').src='photos/'+(PHOTOS.includes(b.dataset.f)?b.dataset.f:'group')+'.jpg';$('#lbi').alt=b.dataset.c;$('#lbc').textContent=b.dataset.c;try{$('#lb').showModal()}catch(x){}}
+  else if(a==='reveal')wEv({reveal:!e.reveal})});
+document.addEventListener('input',ev=>{const t=ev.target;if(t.id==='jn'){judgeName=t.value;try{localStorage.setItem('sp-judge',judgeName)}catch(x){}}else if(t.id==='jnote')J.note=t.value});
+document.addEventListener('focusout',()=>setTimeout(()=>{if(pend){pend=false;maybeRender()}},300));
+document.addEventListener('keydown',ev=>{if(ev.code==='Space'&&view()==='stage'&&canWrite&&onStage()&&!/INPUT|TEXTAREA|SELECT|BUTTON/.test(document.activeElement.tagName)&&!$('#ed').open){ev.preventDefault();$('#goBtn')&&$('#goBtn').click()}});
+addEventListener('hashchange',render);
+$('#lb').addEventListener('click',()=>$('#lb').close());
+
+S.teams=[["Water Filtration System", "Bottle filter that turns muddy water clear", "Anika, Manu", "A layered filter built from a plastic bottle with gravel and sand, tested live on muddy water.", "filter-team"], ["How Solar Panels Work", "Sunlight into electricity", "Sanvi, Preethika", "How silicon cells free electrons, how a home uses solar power, and solar vs. regular electricity, with a working mini panel model.", "solar"], ["DIY Water Filter", "Homemade filters vs. real-life filters", "Sahasra Rudraraju", "Two bottle filters layered with pebbles, sand, activated charcoal and cotton, compared with reverse-osmosis and whole-house filters.", "diy-filter"], ["Our Oceans", "How do carbon dioxide levels affect the ocean?", "Parnika Bikkina", "A pH test with indicator paper shows how extra CO2 makes water more acidic, and what that means for sea life.", "oceans"], ["Plate Tectonics", "Divergent, convergent and transform boundaries", "Netra", "Hand-drawn diagrams of each plate boundary with real-world examples, plus a towel demo of plates colliding.", "tectonics"], ["Daily Planner App", "A web app for planning the day", "Arya", "A student-built planner that shows today’s top 3 tasks and an afternoon schedule.", "planner"]].map((a,k)=>({id:'t'+(k+1),order:k,hue:k,name:a[0],project:a[1],members:a[2],desc:a[3],photo:a[4]}));
+S.ev={...DEF,date:'Saturday, Nov 28, 2026'};canWrite=false;loaded=true;local=true;render();
+}
+</script></body></html>
